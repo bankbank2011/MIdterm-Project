@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gaming - My Hobbies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        
+        .yt-embed { position:relative; max-width:100%; background:#000; overflow:hidden; width:100%; height:100%; }
+        .yt-embed img{ display:block; width:100%; height:100%; object-fit:cover; }
+        .yt-embed .play{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:white; font-size:48px; opacity:0.9; pointer-events:none; }
+        .video-wrapper { aspect-ratio: 16/9; max-width:100%; width:100%; }
+        .video-wrapper .yt-embed, .video-wrapper iframe { width:100%; height:100%; display:block; }
+        .yt-embed iframe { border:0; width:100%; height:100%; display:block; }
+        .yt-embed .embed-fallback{ display:none; width:100%; height:100%; background:#0f1720; color:#fff; align-items:center; justify-content:center; display:flex; }
+        .yt-embed .embed-fallback a{ color:#fff; background:#e23; padding:.45rem .9rem; border-radius:6px; text-decoration:none; font-weight:600; }
+        .yt-open-link{ display:inline-block; margin-top:.5rem; color:#0366d6; text-decoration:none; font-weight:600; }
+        .yt-open-link:hover{ text-decoration:underline; }
+
+      
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            align-items: start;
+        }
+        @media (max-width: 600px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="gaming">
+    <header class="top-banner">
+        <div class="top-inner">
+            <div class="brand">
+                <h1>Gaming</h1>
+                <p class="subtitle">Driving, building, exploring</p>
+            </div>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="hobby1.html" class="active">Gaming</a></li>
+                    <li><a href="hobby2.html">Lego</a></li>
+                    <li><a href="hobby3.html">Piano</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="main-content">
+        <section class="article">
+            <h2>Why I love gaming</h2>
+            <p>Gaming is my biggest hobby — I play most things on my Lenovo laptop. I split my time between sandbox titles like Minecraft and Roblox, and driving games. The racing games I play the most are F1 23/24/25 and Assetto Corsa, and I also enjoy Uma Musume. For the driving titles I use a wheel and pedals instead of a keyboard; that setup makes everything feel far more immersive and fun.</p>
+
+            <p>Assetto Corsa is what I reach for when I want realism and customisation. It's older, but the modding scene is incredible — I can grab a small mod and totally change how the game feels. I love testing different cars and tuning setups that make each session feel unique.</p>
+
+            <p>F1 25 is more arcade-leaning but perfect for playing with friends. My favourite mode is Co‑Op Career, where me and a mate take on objectives and build rivalries. I also spend time in Time Trial leaderboards to see how I stack up online.</p>
+        </section>
+
+        <section class="gallery-section">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <h3>My Computer</h3>
+                    <img src="com.jpg" alt="My Lenovo laptop">
+                    <div class="caption">Lenovo laptop I play on</div>
+                </div>
+
+                <div class="gallery-item">
+                    <h3>Logitech G29</h3>
+                    <img src="whe.jpg" alt="Logitech G29 steering wheel">
+                    <div class="caption">Logitech G29 steering wheel</div>
+                </div>
+
+                <div class="gallery-item">
+                    <h3>Assetto Corsa Lap around a section of Nordschliefe</h3>
+                    <div class="video-wrapper">
+						
+                        <div class="yt-embed" data-id="9D9702pt2D0" data-params="?autoplay=1&mute=1&playsinline=1" data-title="Assetto Corsa gameplay">
+							<a href="https://www.youtube.com/watch?v=9D9702pt2D0&autoplay=1" target="_blank" rel="noopener">
+								<img src="https://img.youtube.com/vi/9D9702pt2D0/hqdefault.jpg" alt="Assetto Corsa gameplay">
+								<span class="play" aria-hidden="true">▶</span>
+							</a>
+						</div>
+                    </div>
+                    <div class="caption">Assetto Corsa A full lap around the nurburgring with the rb20 (If video cant be opened pls open on youtube)</div>
+                </div>
+
+                <div class="gallery-item">
+                    <h3>F1 25 (video)</h3>
+                    <div class="video-wrapper">
+						
+                        <div class="yt-embed" data-id="fWP2oKgZMFs" data-params="?autoplay=1&mute=1&playsinline=1" data-title="F1 25 gameplay">
+							<a href="https://www.youtube.com/watch?v=fWP2oKgZMFs&autoplay=1" target="_blank" rel="noopener">
+								<img src="https://img.youtube.com/vi/fWP2oKgZMFs/hqdefault.jpg" alt="F1 25 gameplay">
+								<span class="play" aria-hidden="true">▶</span>
+							</a>
+						</div>
+                    </div>
+                    <div class="caption">F1 25 Onboard a lap that got me to 2% of the Monaco Lap time table (If video cant be opened pls open on youtube)</div>
+                </div>
+            </div>
+        </section>
+
+	</main>
+
+    <script>
+
+    document.addEventListener('DOMContentLoaded', function(){
+        document.querySelectorAll('.yt-embed').forEach(function(el){
+            var id = el.dataset.id;
+            var params = el.dataset.params || '';
+            var title = el.dataset.title || '';
+            var iframe = document.createElement('iframe');
+            iframe.src = 'https://www.youtube.com/embed/' + id + params;
+            iframe.title = title;
+            iframe.setAttribute('frameborder','0');
+            iframe.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+            iframe.allowFullscreen = true;
+            iframe.style.display = 'none';
+
+            var fallback = document.createElement('div');
+            fallback.className = 'embed-fallback';
+            var link = document.createElement('a');
+            link.href = 'https://www.youtube.com/watch?v=' + id;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = 'Open on YouTube';
+            fallback.appendChild(link);
+
+            el.innerHTML = '';
+            el.appendChild(iframe);
+            el.appendChild(fallback);
+
+            var openLink = document.createElement('a');
+            openLink.className = 'yt-open-link';
+            openLink.href = 'https://www.youtube.com/watch?v=' + id;
+            openLink.target = '_blank';
+            openLink.rel = 'noopener';
+            openLink.textContent = 'Watch on YouTube';
+            if (el.parentNode) el.parentNode.appendChild(openLink);
+
+            var loaded = false;
+            var showFallbackTimeout = setTimeout(function(){
+                if(!loaded){
+                    iframe.style.display = 'none';
+                    fallback.style.display = 'flex';
+                }
+            }, 1500);
+
+            iframe.addEventListener('load', function(){
+                loaded = true;
+                clearTimeout(showFallbackTimeout);
+                iframe.style.display = 'block';
+                fallback.style.display = 'none';
+            });
+
+            iframe.addEventListener('error', function(){
+                clearTimeout(showFallbackTimeout);
+                iframe.style.display = 'none';
+                fallback.style.display = 'flex';
+            });
+        });
+    });
+    </script>
+</body>
+</html>
